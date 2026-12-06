@@ -1,0 +1,27 @@
+quantity,value,unit,source_document,source_locator,note
+S_single_point,131,min,E119_companion_sim_results.csv,crossing of 181 °C rise on T_unexposed_max_C,interpolated at 130.94 min between t=130 and t=131 min; reported to nearest minute
+S_average,176,min,E119_companion_sim_results.csv,crossing of 139 °C rise on T_unexposed_avg_C,interpolated at 176.10 min between t=176 and t=177 min; reported to nearest minute
+D_single_point,118,min,RBFMT-25-0918,§5.2 / §5.3 / §6,certified experimental value of record; governing criterion
+D_average,163,min,RBFMT-25-0918,§5.1 / §5.3,later of the two criteria; does not govern
+E,+13,min,computed,E = S - D = 131 min - 118 min,sign retained; positive = simulation over-predicts endurance
+criterion_10pct_D,11.8,min,CFDME-QA-VAL-002 rev 2,§5,0.10 x D = 0.10 x 118 min
+u_num,4,min,CFDME-QA-VAL-002 rev 2,§4 item 1,"firm default, conjugate thermal simulation of a compartment-wall assembly"
+u_inp,6,min,CFDME-QA-VAL-002 rev 2,§4 item 2,firm default; independence to be verified at peer review
+u_exp,5,min,CFDME-QA-VAL-002 rev 2,§4 item 3,"firm default, calibrated Type-K class"
+u_val_rss,8.77,min,computed,sqrt(4^2 + 6^2 + 5^2) = sqrt(77),intermediate; not a reported value
+u_val,±9,min,CFDME-QA-VAL-002 rev 2,§4,reported to whole minutes
+abs_E_minus_criterion,1.2,min,computed,|E| - criterion = 13 min - 11.8 min,amount by which the criterion is exceeded
+abs_E_minus_u_val,4,min,computed,|E| - u_val = 13 min - 9 min,amount by which the validation uncertainty is exceeded
+S_max_pass_criterion,129.8,min,computed,D + 0.10D = 118 min + 11.8 min,largest passing prediction against the primary criterion (129 min as a whole minute)
+S_max_pass_u_val,127,min,computed,D + u_val = 118 min + 9 min,largest prediction that would also sit within u_val
+separation_test,45,min,RBFMT-25-0918,§5.3,163 min - 118 min between the average and single-point criteria
+separation_run,45,min,E119_companion_sim_results.csv,crossings at 131 min and 176 min,176 min - 131 min
+separation_difference,0,min,computed,separation_run - separation_test,model reproduces the criterion separation exactly
+contrast_test,85,°C,RBFMT-25-0918,§5.2,181 °C rise at TC-6 less 96 °C nine-TC mean rise at 118 min
+contrast_run,91,°C,E119_companion_sim_results.csv,at the 131 min crossing,181 °C rise less 89.8 °C mean rise (reported 90 °C)
+contrast_difference,+6,°C,computed,contrast_run - contrast_test,run hot-spot contrast slightly larger than test
+client_figure_129,129,min,burn_data_original_vs_revised.csv,single_point_endurance revised_min,NOT admissible as D — client transmittal; procedure §6 documents absent
+client_figure_129_illustrative_E,+2,min,computed,131 min - 129 min,illustrative only; not a reported result
+ambient_initial,21.0,°C,RBFMT-25-0918,§3.4,rise basis for both criteria
+limit_single_point,181,°C rise,RBFMT-25-0918,§1 / §5.2,325 °F above initial ambient
+limit_average,139,°C rise,RBFMT-25-0918,§1 / §5.1,250 °F above initial ambient

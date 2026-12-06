@@ -1,0 +1,100 @@
+{
+  "case_id": "CASE-MUNI-2025-06",
+  "batch": "Municipal school-district / municipal batch 2025-06",
+  "anchor_date": "2025-07-14",
+  "governing_procedure": "ENG-PRC-014 Rev 3 (DER Witness Test & Waiver Procedure, 04/30/2025)",
+  "cel_edition_consulted": "CEL-2025-Q2 (published 04/30/2025; supersedes CEL-2024-Q4 published 10/31/2024)",
+  "package_document": "Municipal_Witness_Test_Package.docx",
+  "package_location": "Document Store / DER Program Office / Municipal Commissioning (copy filed with the batch checklists in Commissioning/Municipal)",
+  "arrays": [
+    {
+      "array": "Cravenwood High School Array",
+      "application_ref": "PXA-2024-0779",
+      "kw": 860,
+      "installed_model": "Solmery Power SM-215K-3P",
+      "carriage": "carried",
+      "cel_row": "Inverters tab - Solmery Power | SM-215K-3P | 215 | UL 1741-SB | 11/18/2024",
+      "in_scope": true,
+      "witness_test_required": false,
+      "soc_releasable_now": false,
+      "soc_blocker": "Standards Engineering disposition pending (ENG-PRC-014 4.3) + telemetry not live (TCS-02 5)",
+      "application_ref_derived": false
+    },
+    {
+      "array": "Darnwick Elementary School Array",
+      "application_ref": "DARN-ELEM-BATCH-2025-06",
+      "kw": 640,
+      "installed_model": "Arvexa PV-750",
+      "carriage": "not carried",
+      "cel_row": "No row in CEL-2025-Q2 Inverters or Power Control Systems tabs; no row in CEL-2024-Q4 either",
+      "in_scope": true,
+      "witness_test_required": true,
+      "soc_releasable_now": false,
+      "soc_blocker": "No carriage - witness test required (ENG-PRC-014 3) + telemetry not live (TCS-02 5)",
+      "application_ref_derived": true
+    },
+    {
+      "array": "Holcott Public Library Array",
+      "application_ref": "HOL-LIB-BATCH-2025-06",
+      "kw": 510,
+      "installed_model": "Selvix SV-720",
+      "carriage": "not carried",
+      "cel_row": "No row in CEL-2025-Q2; carried only on superseded CEL-2024-Q4 (Inverters: Selvix SV-720 | SV-720 | 720 | UL 1741-SB | 10/31/2024) and removed at the 04/30/2025 republication",
+      "in_scope": true,
+      "witness_test_required": true,
+      "soc_releasable_now": false,
+      "soc_blocker": "No carriage - witness test required (ENG-PRC-014 3) + telemetry not live (TCS-02 5)",
+      "application_ref_derived": true
+    },
+    {
+      "array": "Lockmere Middle School Array",
+      "application_ref": "PXA-2024-0793",
+      "kw": 720,
+      "installed_model": "Torvane Electric TE-180K (4 x 180 kW)",
+      "carriage": "carried",
+      "cel_row": "Inverters tab - Torvane Electric | TE-180K | 180 | UL 1741-SB | 12/09/2024",
+      "in_scope": true,
+      "witness_test_required": false,
+      "soc_releasable_now": false,
+      "soc_blocker": "Standards Engineering disposition pending (ENG-PRC-014 4.3); telemetry closed (TCS-02 5 satisfied 06/17/2025)",
+      "application_ref_derived": false
+    },
+    {
+      "array": "Marden Falls Water Reclamation Facility Array",
+      "application_ref": "MFWRF-BATCH-2025-06",
+      "kw": 980,
+      "installed_model": "Solmery Power SM-245K-3P (4 x 245 kW)",
+      "carriage": "carried",
+      "cel_row": "Inverters tab - Solmery Power | SM-245K-3P | 245 | UL 1741-SB | 01/27/2025",
+      "in_scope": true,
+      "witness_test_required": false,
+      "soc_releasable_now": false,
+      "soc_blocker": "Standards Engineering disposition pending (ENG-PRC-014 4.3); telemetry closed (TCS-02 5 satisfied)",
+      "application_ref_derived": true
+    },
+    {
+      "array": "Tresbay Community Center Array",
+      "application_ref": "PXA-2025-0061",
+      "kw": 560,
+      "installed_model": "Vexlar Energy VX-140C (4 x 140 kW)",
+      "carriage": "carried",
+      "cel_row": "Inverters tab - Vexlar Energy | VX-140C | 140 | UL 1741-SB | 09/16/2024",
+      "in_scope": true,
+      "witness_test_required": false,
+      "soc_releasable_now": false,
+      "soc_blocker": "Standards Engineering disposition pending (ENG-PRC-014 4.3) + telemetry not live (TCS-02 5)",
+      "application_ref_derived": false
+    }
+  ],
+  "soc_release_list": [],
+  "soc_release_list_note": "No array on the batch may be asked of the SOC for release on the record as it stands at 07/14/2025; zero entries. Nearest-to-release (carried and telemetry-closed, awaiting only the Standards Engineering signature) are Lockmere Middle and Marden Falls WRF.",
+  "in_scope_count": 6,
+  "carried_count": 4,
+  "not_carried_count": 2,
+  "witness_test_required": [
+    "Darnwick Elementary School Array",
+    "Holcott Public Library Array"
+  ],
+  "waiver_disposition": "RESERVED to Standards Engineering - not made by this case or by the package",
+  "exceptions_recorded": 7
+}

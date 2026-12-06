@@ -1,0 +1,11 @@
+sample_kind,time_min,T_unexposed_max_C,rise_max_C,T_unexposed_avg_C,rise_avg_C,note
+timestep sample,116,178.3,157.3,93.2,72.2,"source file sample, nearest minute"
+timestep sample,117,180.0,159.0,94.4,73.4,"source file sample, nearest minute"
+timestep sample,118,181.6,160.6,95.6,74.6,"source file sample, nearest minute"
+timestep sample,130,200.5,179.5,109.8,88.8,"source file sample, nearest minute"
+timestep sample,131,202.1,181.1,110.9,89.9,"source file sample, nearest minute"
+timestep sample,175,258.9,237.9,158.9,137.9,"source file sample, nearest minute"
+timestep sample,176,260.0,239.0,159.9,138.9,"source file sample, nearest minute"
+timestep sample,177,261.1,240.1,160.9,139.9,"source file sample, nearest minute"
+interpolated crossing — single-point 181 C rise,130.94,202.0,181.0,110.8,89.8,bracketed by t=130 and t=131 min; rise 179.5 -> 181.1 C
+interpolated crossing — average 139 C rise,176.10,260.1,239.1,160.0,139.0,"crossing of the 139 C nine-point mean rise; the max columns are the coincident maximum, not the validated quantity"

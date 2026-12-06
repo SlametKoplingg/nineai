@@ -1,9 +1,14 @@
-# ple-agent: planner, worker, and verifier on Claude Opus 5.5
+# nineai: planner, worker, and verifier
 
 Builds on [`minimal`](../minimal/) by running the same agent loop across three
-distinct roles (planner, worker, and verifier) in separate conversations using
-`google-cloud/claude-opus-5-5`. Run `diff -u ../minimal/serve.py serve.py` to
-see the exact changes from `minimal`.
+distinct roles (planner, worker, and verifier) in separate conversations. The
+model is whatever `MODEL_NAME` + `OPENAI_BASE_URL` point at: development runs use
+a text-only endpoint, and `submission.yaml` declares the official model id the
+harness should serve. Run `diff -u ../minimal/serve.py serve.py` to see the exact
+changes from `minimal`.
+
+Reproduce any dev-set run locally with `local/run_task.py <task> --run-id <id>`
+from the repository root (no container needed).
 
 ## How it works
 
@@ -39,10 +44,28 @@ servers, so `kit check` prints a warning at the `mcp` stage.
 
 | File | Purpose |
 |---|---|
-| `serve.py` | Multi-role loop, time budgeting, and role prompts |
+| `serve.py` | Multi-role loop, time budgeting, role prompts, requirement contract, delivery gate |
 | `taskbridge.py` | Serve protocol implementation (shared across Python samples) |
+| `docdigest.py` | `search_docs` / `digest_doc` tools: corpus index, keyword search, section digests |
 | `requirements.txt` | Pinned `openai` and `websockets` dependencies |
 | `submission.yaml` | Model declaration, build command, and server startup command |
+
+## Two additions on top of the three-role loop
+
+1. Requirement contract (`PLE_CONTRACT`, on by default). Before planning, the
+   task instruction is mined for numbered requirements, required deliverable
+   paths, and numeric thresholds; the contract is injected into the worker and
+   verifier prompts and re-checked at the end, so a criterion named in the
+   instruction cannot be silently dropped. `PLE_CONTRACT=0` restores the plain
+   three-role loop (this is the no-contract arm of the A/B in `docs/WRITEUP.md`).
+2. Delivery gate. If the worker's last turn leaves no readable deliverable where
+   the task asks for one, the loop spends its remaining budget writing the file
+   instead of returning a summary. Cheap insurance: a run that dies mid-task
+   still leaves something a verifier can score.
+
+Corpus tools (`search_docs`, `digest_doc`) let a text-only model read a large
+document set by section instead of shelling out to `pdftotext` and `sed`.
+
 
 ## Customizing
 

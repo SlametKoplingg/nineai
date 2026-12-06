@@ -1,0 +1,15 @@
+I ran out of step time mid-diagnosis, so I'll report honestly what the re-check found and what state the deliverable is in.
+
+## What I verified this round
+
+**Gap 1 (reactions vs line loads) — confirmed, root cause identified and it is a reporting error, not an analysis error.** In my `evaluate()` the solve is built as `F = load_vector(…) * 0.6` (correct ASD basis per §3.3), but the `line_load_plf` column was written from the *unfactored* strength-level `ll` vector. That is exactly why W01, W05 both land on 0.600: 0.6 × 191.48 = 114.89 against 114.88 kip of reactions. The analysis itself is on the correct basis — the 0.447 in drift and 590 plf unit shear are already ASD quantities obtained from the 0.6W load vector — so the knock-on the reviewer feared (drift 0.75 in, deck shear 980 plf) does **not** follow; only the line-load column needs the 0.6. `Convergence.key_reaction_kips` is a reaction, so it is unaffected. **Status: diagnosed, not yet written into the workbook.**
+
+**Gap 4 / Gap 2 data now in hand.** A uniform-deck sweep completed: deck 0 (D22-36/4-2, 417 plf ASD, $3.05) gives drift 0.760 (fails); deck 3 (D22-36/7-2, 685 plf, $3.62) gives drift 0.555 and $156 420; deck 4 (D22-36/7-4) gives drift 0.447 and $175 428. Per-zone maxima for the current design are Z11 481, Z12 290, Z13 465, Z21 205, Z22 147, Z23 188, Z31 233, Z32 311, Z33 590, Z41 380, Z42 259, Z43 482 plf — confirming the reviewer's point that only Z33 and a few corners need anything above 528 plf ASD, so a mixed map (cheap deck in the low-shear interior, D22-36/7-4 only where needed) is feasible and will cut the $232 705.
+
+**Gap 2 (E201).** E201's demand falls as the deck stiffens (19.2 → 16.66 kip from deck 0 to deck 4) but stays above the 14.00 kip B1 capacity in every uniform case tested, so it cannot be closed by deck selection alone; it needs either a genuine re-detail of that notch panel or a re-check of how the E2 pier set is resolved before the schedule can be shown compliant.
+
+**Not yet done:** the corrections to `ShearWalls` line loads, per-zone deck selection with per-zone maxima, the E201 resolution, the register rows for UFC 3-301-01 Table 2-1 / A-101 / SR-2026-118 §5.1–5.3, the `Pset_PrecastPanel` mm-vs-inch contradiction, criteria 10.3 and 4.3 values, the qualitative-value rows, `Kz(28.0) = 0.9684` in `design_basis.md` §2, and the numeric pier-drift line in PDF §11.
+
+## State on disk
+
+`output/submission.zip` still holds the previously verified five-file package (5 root members, `testzip()` clean): nine worksheets with template headings and complete rows, the seven-layer DXF, the 87-row register, the 15-page PDF, and the design-basis narrative. It is **unchanged by this round** — it carries the known line-load basis error (gap 1), the unresolved E201 exceedance (gap 2), the register omissions (gap 3), the uniformly expensive deck (gap 4), the `Kz` digit slip (gap 5) and the qualitative pier-drift statement (gap 6). I did not have the step budget to re-run the design and regenerate the archive, and I will not claim otherwise.

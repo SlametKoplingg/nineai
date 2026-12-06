@@ -1,0 +1,15 @@
+All fixes are applied and re-verified on disk: takeoff = locations roll-up, no understocked line, 27 purchase rows, basis basket matches `bom.csv` ($5,754.50), worked example now says 75 EA.
+
+**Deliverables** (all in `output/submission.zip`): `takeoff.csv` (17 marks, F6 = 0), `locations.csv` (32 rows), `bom.csv` (attribution + 27 `(PURCHASE)`/`(STOCK)` rows), `register.csv` (23 clauses), `basis.md` (§§1–10, Appendices A–B).
+
+**Fixes for this round**
+1. §7 worked example corrected: 71 → 1.05×71 = 74.55 → **3 cartons → 75 EA**, reproducing `bom.csv` and Appendix A.
+2. Enlarged-plan attribution corrected everywhere: **E-231 (R1 2, F3 2) and E-232 (R1 2, F1 2) — R1 4, F1 2, F3 2**; the spurious "R3 1" is removed and R3 is stated as sitting on **E-201 (2) and E-204 (1)** only, agreeing with §2. `register.csv` E-08 and §10 R10 both updated.
+3. R2's multiplicity is now explicit and auditable: `register.csv` E-10 states every pair is 1 item per device **except R2, which takes 2 × `DEV-DUP-20`** (two duplex make the one quadraplex mark → 2 × 4 = 8), and §6 says the same in bold.
+4. `RING-1G-58` added to the **R6/EMERGENCY** assembly (required ×4; RING now 51 required), with §6 stating that only the *box* must be separate, so the wall condition's ring still applies.
+5. E-06 corrected: the 6 F1 are **drawn** on E-211 (4) + E-232 (2) — they are not additional to keynote `<1>`, whose layout they realise. E-06 now names the sheets the census was actually taken from and separates drawn from keyed-note counts.
+6. Added **Appendix B — per-sheet symbol census**: a 17 × 7 matrix (E-201…E-232, plus totals) whose row totals are exactly the `takeoff.csv` quantities and whose column totals are the per-sheet load, so every one of the seventeen quantities is re-derivable from the delivered evidence, with the de-duplication (C1/E-05), enlarged-plan (C7/E-08) and keyed-note (C5) rules stated around it.
+
+Contract: R1 `output/submission.zip`. R2 takeoff.csv. R3 locations.csv. R4–R6 bom.csv with attribution + purchase rows. R7 register.csv 23 rows. R8 basis.md. R9 §3a keyed notes. R10 §10 + E-231/E-232 rows (Appendix B shows the parent cells at zero). R11 §3. R12 F6 = 0. R13 §4. R14 §6. R15 D1 and F4 under CEILING. R16 `R3/DAMP` 2, `R5/DAMP` 2. R17 §5(3). R18 §5(4). R19 §4 hood, no line (now joined by the damp box/plate gap). R20 verified consistent. R21 Appendix A (per-line printed breaks). R22 whole cartons, ≥1.05×, excluded from basket. R23 manual governs. R24 iterated in place.
+
+One honesty note that still stands: Appendix B makes the derivation *readable*, but the numbers in it remain my structural reading of the plans, not a machine-counted symbol census — OCR at full sheet resolution times out in this container and I have no image vision, so E-01 remains the clause at risk if any single count is off.
